@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LabAnalyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="hero">
+            <div class="brand-mark">LA</div>
+
+            <div>
+                <h1>LabAnalyzer</h1>
+
+                <p>
+                    화학 실험 데이터의 입력 오류와 이상값을
+                    자동으로 탐지하는 웹 기반 분석 시스템
+                </p>
+            </div>
+        </header>
+
+        <section class="workspace">
+
+            <article class="card input-card">
+
+                <div class="section-heading">
+                    <span class="step-number">01</span>
+
+                    <div>
+                        <h2>실험 데이터 입력</h2>
+                        <p>실험 종류를 선택하고 측정값을 입력하세요.</p>
+                    </div>
+                </div>
+
+                <label for="experimentType">
+                    실험 종류
+                </label>
+
+                <select id="experimentType">
+                    <option value="ph">
+                        산·염기 적정 pH
+                    </option>
+
+                    <option value="orp">
+                        산화·환원 적정 ORP
+                    </option>
+
+                    <option value="conductivity">
+                        전도도
+                    </option>
+
+                    <option value="general">
+                        일반 실험 데이터
+                    </option>
+                </select>
+
+                <label for="values">
+                    측정값
+                </label>
+
+                <textarea
+                    id="values"
+                    spellcheck="false"
+                    placeholder="측정값을 한 줄에 하나씩 입력하세요.
+
+예시
+4.21
+4.24
+4.28
+4.31
+15.50
+4.35"
+                ></textarea>
+
+                <div class="button-row">
+                    <button
+                        type="button"
+                        id="analyzeButton"
+                        onclick="analyze()"
+                    >
+                        데이터 분석 시작
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="loadExample()"
+                    >
+                        예시 불러오기
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="resetData()"
+                    >
+                        초기화
+                    </button>
+                </div>
+
+                <p class="input-guide">
+                    쉼표 또는 줄바꿈으로 여러 값을 입력할 수 있습니다.
+                </p>
+
+            </article>
+
+            <article class="card result-card">
+
+                <div class="section-heading">
+                    <span class="step-number">02</span>
+
+                    <div>
+                        <h2>자동 분석 결과</h2>
+                        <p>입력 오류와 이상값 후보를 확인합니다.</p>
+                    </div>
+                </div>
+
+                <div id="result">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">⌁</div>
+
+                        <p>
+                            데이터를 입력한 뒤 분석 버튼을 눌러주세요.
+                        </p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <section class="card chart-card">
+
+            <div class="section-heading">
+                <span class="step-number">03</span>
+
+                <div>
+                    <h2>데이터 시각화</h2>
+
+                    <p>
+                        정상값, 입력 범위 오류, 이상값 후보를
+                        서로 다르게 표시합니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="dataChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="notice-box">
+            <strong>주의</strong>
+
+            <p>
+                LabAnalyzer는 오류 가능성이 있는 데이터를 선별하여
+                재확인을 돕는 보조 시스템입니다. 탐지된 값을 자동으로
+                삭제하거나 화학적 오류로 확정하지 않습니다.
+            </p>
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
